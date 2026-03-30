@@ -40,6 +40,11 @@ const initialFormData: ContactFormData = {
   message: "",
 };
 
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim() ?? "";
+const contactEndpoint = apiBaseUrl
+  ? new URL("/api/contact", `${apiBaseUrl.replace(/\/$/, "")}/`).toString()
+  : "/api/contact";
+
 const ContactSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -66,7 +71,7 @@ const ContactSection = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(contactEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
