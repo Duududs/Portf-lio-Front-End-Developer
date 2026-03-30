@@ -44,7 +44,7 @@ Sou Maria Eduarda, ou pra quem preferir, Duda. Sou Desenvolvedora Front-End com 
 
 ### Conecte-se comigo ☆
 
-🌐 Portfólio:  
+🌐 Portfólio: https://portfolio-developer-dun.vercel.app
 💼 LinkedIn: https://www.linkedin.com/in/maria-eduardadn
 
 ---
