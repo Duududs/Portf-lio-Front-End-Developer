@@ -1,0 +1,204 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 348 100% 4%;
+    --foreground: 34 100% 91%;
+
+    --card: 348 80% 7%;
+    --card-foreground: 34 100% 91%;
+
+    --popover: 348 80% 7%;
+    --popover-foreground: 34 100% 91%;
+
+    --primary: 348 100% 12%;
+    --primary-foreground: 34 100% 91%;
+
+    --secondary: 348 60% 10%;
+    --secondary-foreground: 34 100% 91%;
+
+    --muted: 348 40% 10%;
+    --muted-foreground: 34 40% 55%;
+
+    --accent: 34 100% 91%;
+    --accent-foreground: 348 100% 12%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 34 100% 91%;
+
+    --border: 348 50% 15%;
+    --input: 348 50% 15%;
+    --ring: 348 100% 12%;
+
+    --radius: 0.5rem;
+
+    --chocolate: 348 100% 12%;
+    --chocolate-light: 348 70% 25%;
+    --chocolate-dark: 348 100% 6%;
+    --chocolate-deep: 348 100% 4%;
+    --sand: 34 100% 91%;
+    --sand-dark: 34 60% 75%;
+    --sand-muted: 34 30% 50%;
+
+    --font-display: "Playfair Display", serif;
+    --font-body: "Inter", sans-serif;
+
+    --sidebar-background: 348 80% 7%;
+    --sidebar-foreground: 34 100% 91%;
+    --sidebar-primary: 348 100% 12%;
+    --sidebar-primary-foreground: 34 100% 91%;
+    --sidebar-accent: 348 60% 10%;
+    --sidebar-accent-foreground: 34 100% 91%;
+    --sidebar-border: 348 50% 15%;
+    --sidebar-ring: 348 100% 12%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-family: var(--font-body);
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: hsl(var(--foreground));
+    -webkit-box-shadow: 0 0 0 1000px hsl(var(--secondary)) inset;
+    box-shadow: 0 0 0 1000px hsl(var(--secondary)) inset;
+    transition: background-color 9999s ease-in-out 0s;
+    caret-color: hsl(var(--foreground));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .text-sand {
+    color: hsl(var(--sand));
+  }
+  .text-sand-dark {
+    color: hsl(var(--sand-dark));
+  }
+  .text-sand-muted {
+    color: hsl(var(--sand-muted));
+  }
+  .bg-sand {
+    background-color: hsl(var(--sand));
+  }
+  .bg-chocolate {
+    background-color: hsl(var(--chocolate));
+  }
+  .bg-chocolate-deep {
+    background-color: hsl(var(--chocolate-deep));
+  }
+  .text-gradient-sand {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(var(--sand)) 0%,
+      hsl(var(--sand-dark)) 100%
+    );
+  }
+  .text-gradient-choco {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(var(--chocolate-light)) 0%,
+      hsl(34 80% 80%) 100%
+    );
+  }
+  .bg-choco-gradient {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--chocolate-deep)) 0%,
+      hsl(var(--chocolate)) 50%,
+      hsl(var(--chocolate-deep)) 100%
+    );
+  }
+  .bg-sand-gradient {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--sand)) 0%,
+      hsl(34 80% 85%) 100%
+    );
+  }
+  .border-choco {
+    border-color: hsl(var(--chocolate-light) / 0.3);
+  }
+  .glow-sand {
+    box-shadow:
+      0 0 60px hsl(var(--sand) / 0.15),
+      0 0 120px hsl(var(--sand) / 0.05);
+  }
+  .glow-choco {
+    box-shadow:
+      0 0 40px hsl(var(--chocolate) / 0.4),
+      0 0 80px hsl(var(--chocolate) / 0.15);
+  }
+
+  .noise-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .line-accent::before {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: hsl(var(--sand) / 0.4);
+    margin-bottom: 1.5rem;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--chocolate-deep));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--sand) / 0.3);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--sand) / 0.5);
+}
+
+::selection {
+  background: hsl(var(--sand) / 0.2);
+  color: hsl(var(--sand));
+}
